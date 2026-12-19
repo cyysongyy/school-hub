@@ -119,6 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <script>
 /* ====== 設定：學校名稱與子系統。要加新系統，在 MODULES 加一筆 ====== */
+const SHOW_PLAN = false; // 方案價格：暫時隱藏，改成 true 即可恢復
 const SCHOOL = '辰光國小';
 const BASE = 'https://cyysongyy.github.io/';
 const GROUPS = {
@@ -194,7 +195,7 @@ function renderNav(){
     if(!ms.length) continue;
     h += `<div class="grp">${GROUPS[g].name}</div>` + ms.map(m=>b(m.id,m.name,m.id,GROUPS[g].cls)).join('');
   }
-  h += `<div class="grp">系統</div>` + b('plan','方案價格','plan','c-hub');
+  if(SHOW_PLAN) h += `<div class="grp">系統</div>` + b('plan','方案價格','plan','c-hub');
   $('nav').innerHTML = h;
 }
 
@@ -209,7 +210,7 @@ function vHome(){
         <div class="row"><button class="btn" data-go="${m.id}">開啟</button><a class="btn ghost" href="${url(m)}" target="_blank" rel="noopener">新分頁</a></div></article>`).join('') + `</div></section>`;
   }).join('');
   const sel = !st.off.sel ? `<section class="sec"><h2><i style="background:var(--g-sel)"></i>本學期 SEL 重點</h2><div class="focus">${FOCUS.map(f=>`<div class="fx"><em>主軸 ${f.n}</em><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join('')}</div></section>` : '';
-  $('main').innerHTML = `<div class="page"><div class="hello"><h1>${hello}，歡迎使用校務整合系統</h1><p>選擇下方的功能，或使用左側選單。</p></div>${sel}${secs || '<p>目前沒有開啟任何系統，請到「方案價格」勾選。</p>'}
+  $('main').innerHTML = `<div class="page"><div class="hello"><h1>${hello}，歡迎使用校務整合系統</h1><p>選擇下方的功能，或使用左側選單。</p></div>${sel}${secs || '<p>目前沒有開啟任何系統。</p>'}
     <p class="note">每個系統都是原本的版本，資料與後台不變，這裡只是統一入口與選單。學生個資請依學校規定處理，不要放在公開網頁。</p></div>`;
 }
 
@@ -248,6 +249,7 @@ function vPlan(){
 
 function render(){
   const m = MODULES.find(x=>x.id===cur);
+  if(cur==='plan' && !SHOW_PLAN) cur='home';
   if(cur!=='home' && cur!=='plan' && (!m || st.off[cur])) cur='home';
   renderNav();
   if(cur==='home') vHome(); else if(cur==='plan') vPlan(); else vModule(MODULES.find(x=>x.id===cur));
