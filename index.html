@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校務整合系統</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: warm, professional school office. Soft warm-white page, white panels, deep navy header, amber for the active mark. Three group colors: 學生活動 amber, 輔導 rose, 行政 blue. Layout: header bar, grouped left menu, one working column. Single light theme by choice. */
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1f2a37; --muted:#5d6675; --line:#e5e0d6;
+  --navy:#24324a; --navy-ink:#ffffff; --mark:#e29a32; --soft:#f0ece3;
+  --g-act:#b9791a; --g-act-bg:#fbf0dc;
+  --g-sel:#b4524d; --g-sel-bg:#f9e6e4;
+  --g-adm:#37609f; --g-adm-bg:#e4ecf7;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+h1,h2,h3{margin:0;line-height:1.35;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.shell{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.hd{display:flex;align-items:center;gap:14px;padding:10px clamp(12px,2vw,24px);background:var(--navy);color:var(--navy-ink)}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--mark);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.hd .t b{display:block;font-size:18px;letter-spacing:.03em;line-height:1.2}
+.hd .t span{font-size:12.5px;opacity:.78}
+.hd .d{margin-left:auto;font-size:14px;opacity:.9;text-align:right}
+.body{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px 12px}
+.grp{margin:14px 8px 6px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.grp:first-child{margin-top:2px}
+#nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:500 15.5px var(--body);color:var(--ink);background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer}
+#nav button:hover{background:var(--soft)}
+#nav button[aria-current="page"]{background:var(--soft);font-weight:700;box-shadow:inset 4px 0 0 var(--mark)}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-act{background:var(--g-act-bg);color:var(--g-act)}
+.c-sel{background:var(--g-sel-bg);color:var(--g-sel)}
+.c-adm{background:var(--g-adm-bg);color:var(--g-adm)}
+.c-hub{background:var(--soft);color:var(--navy)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.crumb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px clamp(12px,2vw,24px) 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.crumb .path{width:100%;font-size:13px;color:var(--muted)}
+.crumb h1{font-size:21px;margin-right:auto;padding-bottom:8px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;width:100%}
+.tabs button{font:500 15px var(--body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--mark)}
+.tools{display:flex;gap:8px;padding-bottom:8px}
+.act{font:500 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 14px;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.act:hover{border-color:var(--navy)}
+.stage{flex:1;min-height:0;position:relative;background:#fff}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--muted);font-size:14px;pointer-events:none}
+.stage .load.off{display:none}
+
+.page{flex:1;min-height:0;overflow-y:auto;padding:24px clamp(14px,3vw,36px) 48px}
+.hello h1{font-size:clamp(24px,4vw,32px)}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.sec{margin-top:28px}
+.sec>h2{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec>h2 i{width:10px;height:10px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(31,42,55,.04)}
+.card .top{display:flex;align-items:center;gap:12px}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.btn{font:700 15px var(--body);border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:var(--navy-ink);padding:8px 18px;cursor:pointer;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fx{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--g-sel);border-radius:12px;padding:14px}
+.fx em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--g-sel)}
+.fx h3{font-size:16.5px;margin:2px 0 4px}
+.fx p{margin:0;color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;max-width:660px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 15px var(--body);color:var(--navy);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--navy)}
+.hint{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.note{font-size:14px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 14px;margin:24px 0 0;max-width:72ch}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt input{width:22px;height:22px;accent-color:var(--navy);margin-top:3px;flex:none}
+.opt small{display:block;color:var(--muted)}
+.opt .p{margin-left:auto;font-weight:700;color:var(--g-act);white-space:nowrap}
+.big{font-size:40px;font-weight:700;color:var(--navy);line-height:1.2}
+
+@media (max-width:760px){
+  .hd .d{display:none}
+  .body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .side{order:2;border-right:0;border-top:1px solid var(--line);padding:6px;overflow-x:auto;overflow-y:hidden}
+  .grp{display:none}
+  #nav{display:flex;gap:2px}
+  #nav button{flex-direction:column;gap:2px;width:auto;min-width:68px;padding:6px 8px;font-size:12.5px;text-align:center}
+  .ic{width:30px;height:30px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hd">
+    <div class="logo" aria-hidden="true" id="logo">辰</div>
+    <div class="t"><b id="sname">辰光國小 校務整合系統</b><span>教學、輔導、行政，一個入口</span></div>
+    <div class="d" id="today"></div>
+  </header>
+  <div class="body">
+    <aside class="side"><nav id="nav" aria-label="系統選單"></nav></aside>
+    <div class="main" id="main"></div>
+  </div>
+</div>
+
+<script>
+/* ====== 設定：學校名稱與子系統。要加新系統，在 MODULES 加一筆 ====== */
+const SCHOOL = '辰光國小';
+const BASE = 'https://cyysongyy.github.io/';
+const GROUPS = {
+  act:{name:'學生活動', cls:'c-act', color:'var(--g-act)'},
+  sel:{name:'輔導與 SEL', cls:'c-sel', color:'var(--g-sel)'},
+  adm:{name:'行政事務', cls:'c-adm', color:'var(--g-adm)'}
+};
+const ICONS = {
+  honor:'<path d="M4 9a2 2 0 0 0 0 4v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-4V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1z"/><path d="M12 8.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
+  math:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
+  sel:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  meet:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h5"/>',
+  tender:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M3 20h18"/>',
+  home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+  plan:'<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.2"/>'
+};
+const ic = (k, cls) => `<span class="ic ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span>`;
+const MODULES = [
+  { id:'honor', group:'act', name:'榮譽券扭蛋', repo:'capsuletoy',
+    desc:'學生集滿榮譽券後來校長室抽扭蛋。記錄每位學生的券數、抽獎次數與照片。',
+    tips:['手機可直接使用'], price:400, pages:[{n:'扭蛋系統', p:''}] },
+  { id:'math', group:'act', name:'數學英雄傳', repo:'math-hero',
+    desc:'1 到 6 年級依南一版單元出題的數學小考，學生作答後成績進入各班後台。',
+    tips:['每班老師有自己的後台與密碼','學生入口適合手機與平板'], price:400,
+    pages:[{n:'學生入口', p:''},{n:'老師後台', p:'teacher.html'},{n:'老師說明', p:'guide.html'},{n:'學生說明', p:'student-guide.html'}] },
+  { id:'sel', group:'sel', name:'SEL 校本課程', repo:'115-SEL-TEST',
+    desc:'115 學年度上學期 SEL 校本課程的四大主軸，加上情緒簽到、搶答挑戰與各種課堂工具。',
+    tips:['先看本學期重點，再進入工具','情緒簽到每班一個 QR 與老師看板'], price:400, pages:[
+      {n:'本學期重點', native:true},
+      {n:'搶答挑戰', p:'', repo:'115-SEL-TEST'},
+      {n:'情緒簽到', p:'', repo:'CGPS-SEL-CHECK-IN-SYSTEM'},
+      {n:'簽到老師看板', p:'teacher.html', repo:'CGPS-SEL-CHECK-IN-SYSTEM'},
+      {n:'英雄之旅', p:'', repo:'SEL-ALL-IN-ONE'},
+      {n:'班級脈動', p:'', repo:'SEL-SYSTEM'},
+      {n:'課堂工具箱', p:'', repo:'sel-classroom-toolkit'}] },
+  { id:'meet', group:'adm', name:'會議資料庫', repo:'sel-archive',
+    desc:'每週一 SEL 會議的簡報，依日期整理、可分類與搜尋，並可用簡單密碼上傳。',
+    tips:['分類可自行新增','上傳需要密碼'], price:300, pages:[{n:'會議資料庫', p:''}] },
+  { id:'tender', group:'adm', name:'校務工程室', repo:'school-engineering-office',
+    desc:'工程招標到履約結算的全週期管理。上傳文件自動辨識，並自動產生開工、驗收、結算等表件。',
+    tips:['請用 Chrome 或 Edge','第一次使用要選一個資料夾存資料','資料留在你的電腦，不上傳伺服器'], price:500, pages:[{n:'工程管理', p:''}] }
+];
+const FOCUS = [
+  {n:'1', t:'導師 × 校本 SEL 課程', d:'五大核心能力、AI 輔助 10 份教案、校長觀課練習。'},
+  {n:'2', t:'科任 × 課堂情緒轉換', d:'Check-in / Check-out、重置、再連結。'},
+  {n:'3', t:'圍圈 × 七大品格', d:'三個一致性：前，全班帶隊前進；中，閉眼靜心等候；後，PDCA / 4F。'},
+  {n:'4', t:'環境佈置 × 聯絡簿改版', d:'低年級與特定班級先行試辦。'}
+];
+/* ====================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nt = n => 'NT$' + n.toLocaleString('en-US');
+const KEY = 'school-hub-shell';
+let st;
+try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ st = {}; }
+st.off = st.off || {};
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+const url = (m, pg) => BASE + ((pg && pg.repo) || m.repo) + '/' + ((pg && pg.p) || '');
+
+$('sname').textContent = SCHOOL + ' 校務整合系統';
+$('logo').textContent = SCHOOL.charAt(0);
+$('today').textContent = new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+let cur = 'home', pageIdx = 0;
+const enabled = () => MODULES.filter(m => !st.off[m.id]);
+
+function renderNav(){
+  const b = (id, name, icon, cls) => `<button data-go="${id}" ${id===cur?'aria-current="page"':''}>${ic(icon,cls)}<span>${esc(name)}</span></button>`;
+  let h = b('home','首頁','home','c-hub');
+  for(const g of Object.keys(GROUPS)){
+    const ms = enabled().filter(m=>m.group===g);
+    if(!ms.length) continue;
+    h += `<div class="grp">${GROUPS[g].name}</div>` + ms.map(m=>b(m.id,m.name,m.id,GROUPS[g].cls)).join('');
+  }
+  h += `<div class="grp">系統</div>` + b('plan','方案價格','plan','c-hub');
+  $('nav').innerHTML = h;
+}
+
+function vHome(){
+  const hr = new Date().getHours();
+  const hello = hr<12 ? '早安' : hr<18 ? '午安' : '晚安';
+  const secs = Object.keys(GROUPS).map(g => {
+    const ms = enabled().filter(m=>m.group===g); if(!ms.length) return '';
+    return `<section class="sec"><h2><i style="background:${GROUPS[g].color}"></i>${GROUPS[g].name}</h2><div class="cards">` + ms.map(m => `
+      <article class="card"><div class="top">${ic(m.id,GROUPS[g].cls)}<h3>${esc(m.name)}</h3></div><p>${esc(m.desc)}</p>
+        <ul>${m.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="row"><button class="btn" data-go="${m.id}">開啟</button><a class="btn ghost" href="${url(m)}" target="_blank" rel="noopener">新分頁</a></div></article>`).join('') + `</div></section>`;
+  }).join('');
+  const sel = !st.off.sel ? `<section class="sec"><h2><i style="background:var(--g-sel)"></i>本學期 SEL 重點</h2><div class="focus">${FOCUS.map(f=>`<div class="fx"><em>主軸 ${f.n}</em><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join('')}</div></section>` : '';
+  $('main').innerHTML = `<div class="page"><div class="hello"><h1>${hello}，歡迎使用校務整合系統</h1><p>選擇下方的功能，或使用左側選單。</p></div>${sel}${secs || '<p>目前沒有開啟任何系統，請到「方案價格」勾選。</p>'}
+    <p class="note">每個系統都是原本的版本，資料與後台不變，這裡只是統一入口與選單。學生個資請依學校規定處理，不要放在公開網頁。</p></div>`;
+}
+
+function vModule(m){
+  const pg = m.pages[pageIdx] || m.pages[0];
+  const g = GROUPS[m.group];
+  const tabs = m.pages.length>1 ? `<div class="tabs" role="tablist">${m.pages.map((p,i)=>`<button role="tab" data-page="${i}" aria-selected="${i===pageIdx}">${esc(p.n)}</button>`).join('')}</div>` : '';
+  const tools = pg.native ? '' : `<div class="tools"><button class="act" data-reload>重新載入</button><a class="act" href="${url(m,pg)}" target="_blank" rel="noopener">新分頁開啟</a></div>`;
+  $('main').innerHTML = `<div class="crumb"><div class="path">首頁 / ${esc(g.name)} / ${esc(m.name)}</div><h1>${esc(m.name)}</h1>${tools}${tabs}</div>` +
+    (pg.native ? vFocus(m) : `<div class="stage"><div class="load" id="load">載入中…</div>
+      <iframe id="fr" title="${esc(m.name)}" src="${url(m,pg)}" allow="camera; microphone; clipboard-write; fullscreen"></iframe></div>`);
+  if(!pg.native) $('fr').addEventListener('load', () => $('load').classList.add('off'));
+}
+
+function vFocus(m){
+  const tools = m.pages.map((p,i)=>({p,i})).filter(x=>!x.p.native).map(x=>`<button class="chip" data-page="${x.i}">${esc(x.p.n)}</button>`).join('');
+  return `<div class="page"><h2 style="font-size:22px">115 學年度上學期 SEL 校本課程</h2><p class="hint" style="margin-top:4px">本學期四大主軸</p>
+    <div class="focus">${FOCUS.map(f=>`<div class="fx"><em>主軸 ${f.n}</em><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join('')}</div>
+    <section class="panel" style="max-width:none"><p class="hint">直接開啟工具</p><div class="chips">${tools}</div></section>
+    <p class="note">主軸內容整理自「115上校本SEL 搶答挑戰」的說明。本學期重點有調整時，改檔案最上方的 FOCUS 清單即可。</p></div>`;
+}
+
+function vPlan(){
+  const on = enabled();
+  const sum = on.reduce((a,m)=>a+m.price,0);
+  const full = on.length===MODULES.length;
+  const month = Math.round(sum*(full?0.8:1));
+  const rows = MODULES.map(m=>`<label class="opt" for="p-${m.id}"><input type="checkbox" id="p-${m.id}" data-toggle="${m.id}" ${st.off[m.id]?'':'checked'}>
+    <span><b>${esc(m.name)}</b><small>${esc(m.desc)}</small></span><span class="p">${nt(m.price)} / 月</span></label>`).join('');
+  $('main').innerHTML = `<div class="page"><div class="hello"><h1>方案價格</h1><p>勾選學校需要的系統，自動試算每月費用。</p></div>
+    <section class="panel">${rows}</section>
+    <section class="panel"><p class="hint">每所學校每月（試算，不是定價）</p><div class="big">${nt(month)}</div>
+      <p class="hint" style="margin-top:6px">${full?'全部系統開啟，已套用 8 折。':'全部系統開啟可享 8 折。'}　一年約 ${nt(month*12)}。</p></section>
+    <p class="note">取消勾選的系統會從選單消失。先找 3 到 5 所學校免費試用，再決定價格。</p></div>`;
+}
+
+function render(){
+  const m = MODULES.find(x=>x.id===cur);
+  if(cur!=='home' && cur!=='plan' && (!m || st.off[cur])) cur='home';
+  renderNav();
+  if(cur==='home') vHome(); else if(cur==='plan') vPlan(); else vModule(MODULES.find(x=>x.id===cur));
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if(g){ cur=g.dataset.go; pageIdx=0; render(); return; }
+  const p = e.target.closest('[data-page]'); if(p){ pageIdx=+p.dataset.page; render(); return; }
+  if(e.target.closest('[data-reload]')){ const f=$('fr'); $('load').classList.remove('off'); f.src = f.src; return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-toggle]'); if(!t) return;
+  st.off[t.dataset.toggle] = !t.checked; save(); render();
+});
+render();
+</script>
+</body>
+</html>
