@@ -134,7 +134,8 @@ const BASE = 'https://cyysongyy.github.io/';
 const GROUPS = {
   act:{name:'學生活動', cls:'c-act', color:'var(--g-act)'},
   sel:{name:'輔導與 SEL', cls:'c-sel', color:'var(--g-sel)'},
-  adm:{name:'行政事務', cls:'c-adm', color:'var(--g-adm)'}
+  adm:{name:'行政事務', cls:'c-adm', color:'var(--g-adm)'},
+  head:{name:'校長室', cls:'c-hub', color:'var(--navy)'}
 };
 const ICONS = {
   honor:'<path d="M4 9a2 2 0 0 0 0 4v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-4V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1z"/><path d="M12 8.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
@@ -142,6 +143,8 @@ const ICONS = {
   sel:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   meet:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h5"/>',
   tender:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M3 20h18"/>',
+  ckadmin:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+  pa:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.8 1.7 1.7.8-1.7.8L18 20l-.8-1.7-1.7-.8 1.7-.8z"/>',
   home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
   plan:'<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.2"/>'
 };
@@ -169,7 +172,13 @@ const MODULES = [
     tips:['分類可自行新增','上傳需要密碼'], price:300, pages:[{n:'會議資料庫', p:''}] },
   { id:'tender', group:'adm', name:'校務工程室', repo:'school-engineering-office',
     desc:'工程招標到履約結算的全週期管理。上傳文件自動辨識，並自動產生開工、驗收、結算等表件。',
-    tips:['請用 Chrome 或 Edge','第一次使用要選一個資料夾存資料','資料留在你的電腦，不上傳伺服器'], price:500, pages:[{n:'工程管理', p:''}] }
+    tips:['請用 Chrome 或 Edge','第一次使用要選一個資料夾存資料','資料留在你的電腦，不上傳伺服器'], price:500, pages:[{n:'工程管理', p:''}] },
+  { id:'ckadmin', group:'head', name:'校務管理系統', repo:'CK-SCHADMIN',
+    desc:'行事曆、成績、行政業務追蹤、教師進修、教職員名冊、行政分工與會議記錄，一站管理。',
+    tips:['需要原本的登入密碼','資料存在這台裝置的瀏覽器'], price:500, pages:[{n:'校務管理', p:''}] },
+  { id:'pa', group:'head', name:'校長助理', repo:'principal-assistant',
+    desc:'AI 幕僚長：致詞稿、公文簽呈、會議、家長溝通、校安危機等草稿，加上功課表查詢與調代課試算。',
+    tips:['第一次使用請到「設定」貼入 AI 金鑰','會讀取校務管理系統的行事曆'], price:500, pages:[{n:'校長助理', p:''}] }
 ];
 const FOCUS = [
   {n:'1', t:'導師 × 校本 SEL 課程', d:'五大核心能力、AI 輔助 10 份教案、校長觀課練習。'},
