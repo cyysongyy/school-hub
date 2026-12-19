@@ -166,10 +166,14 @@ const MODULES = [
       {n:'簽到老師看板', p:'teacher.html', repo:'CGPS-SEL-CHECK-IN-SYSTEM'},
       {n:'英雄之旅', p:'', repo:'SEL-ALL-IN-ONE'},
       {n:'班級脈動', p:'', repo:'SEL-SYSTEM'},
-      {n:'課堂工具箱', p:'', repo:'sel-classroom-toolkit'}] },
-  { id:'meet', group:'adm', name:'會議資料庫', repo:'sel-archive',
-    desc:'每週一 SEL 會議的簡報，依日期整理、可分類與搜尋，並可用簡單密碼上傳。',
-    tips:['分類可自行新增','上傳需要密碼'], price:300, pages:[{n:'會議資料庫', p:''}] },
+      {n:'課堂工具箱', p:'', repo:'sel-classroom-toolkit'},
+      {n:'課程管理與圍圈輪值', p:'?embed=1#sel', repo:'CK-SCHADMIN'}] },
+  { id:'meet', group:'adm', name:'會議', repo:'sel-archive',
+    desc:'所有會議集中一處：週一 SEL 會議簡報、夕會紀錄（Google Drive），以及用 AI 寫主持稿、議程與紀錄。',
+    tips:['簡報上傳需要密碼','會議記錄與草稿共用同一個 Drive 資料夾'], price:300, pages:[
+      {n:'週會簡報', p:''},
+      {n:'會議記錄', p:'?embed=1#meeting', repo:'CK-SCHADMIN'},
+      {n:'會議草稿（AI）', p:'#meet', repo:'principal-assistant'}] },
   { id:'tender', group:'adm', name:'校務工程室', repo:'school-engineering-office',
     desc:'工程招標到履約結算的全週期管理。上傳文件自動辨識，並自動產生開工、驗收、結算等表件。',
     tips:['請用 Chrome 或 Edge','第一次使用要選一個資料夾存資料','資料留在你的電腦，不上傳伺服器'], price:500, pages:[{n:'工程管理', p:''}] },
@@ -276,6 +280,11 @@ document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if(g){ cur=g.dataset.go; pageIdx=0; render(); return; }
   const p = e.target.closest('[data-page]'); if(p){ pageIdx=+p.dataset.page; render(); return; }
   if(e.target.closest('[data-reload]')){ const f=$('fr'); $('load').classList.remove('off'); f.src = f.src; return; }
+});
+window.addEventListener('message', e => {
+  if(e.origin!==location.origin || !e.data || !e.data.hubGo) return;
+  if(!MODULES.some(m=>m.id===e.data.hubGo)) return;
+  cur=e.data.hubGo; pageIdx=0; render();
 });
 document.addEventListener('change', e => {
   const t = e.target.closest('[data-toggle]'); if(!t) return;
